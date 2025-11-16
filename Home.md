@@ -1,4 +1,4 @@
-Welcome to the nanograd wiki!
+Welcome to the Nanograd wiki!
 
 Examples
 
