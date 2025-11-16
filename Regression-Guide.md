@@ -28,7 +28,7 @@ This example demonstrates building feedforward neural networks for non-linear fu
 - Proper data normalization for stable training
 - Mini-batch gradient descent with Adam optimizer
 - Regression metrics (MSE, MAE, R^2)
-- Model save/load** functionality
+- Model save/load functionality
 - Interactive prediction mode
 
 ### Prerequisites
@@ -45,7 +45,7 @@ This example demonstrates building feedforward neural networks for non-linear fu
 ### Quick Start
 ```scheme
 ;; Load and run the example
-(load "regression.scm")
+(load "examples/regression.scm")
 (main)  ; Train on synthetic data
 
 ;; Or quick test (smaller, faster)
