@@ -1,6 +1,6 @@
 Welcome to the Nanograd wiki!
 
-Examples
+[[Examples|Examples]]
 
 [[Gradient Diagnostics Guide|Gradient Diagnostics Guide]]
 
