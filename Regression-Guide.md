@@ -745,26 +745,6 @@ Reduces LR by 50% every 30 epochs.
               target-vec))))
 ```
 
-### Visualization
-
-#### Sample Predictions
-```scheme
-(define (print-prediction-samples predictions targets n-samples)
-  "Print sample predictions vs actual values"
-  (printf "\nSample Predictions:\n")
-  (printf "%-10s %-15s %-15s %-15s\n" "Sample" "Predicted" "Actual" "Error")
-  (printf "%-10s %-15s %-15s %-15s\n" "------" "---------" "------" "-----")
-  
-  (let ((n (min n-samples (f32vector-length predictions))))
-    (do ((i 0 (+ i 1)))
-        ((= i n))
-      (let* ((pred (f32vector-ref predictions i))
-             (actual (f32vector-ref targets i))
-             (error (- pred actual)))
-        (printf "%-10d %-15.4f %-15.4f %-15.4f\n" 
-                (+ i 1) pred actual error)))))
-```
-
 #### Error Analysis
 ```scheme
 (define (analyze-errors predictions targets)
@@ -866,45 +846,6 @@ Reduces LR by 50% every 30 epochs.
 ---
 
 ## Advanced Topics
-
-### Interactive Prediction
-```scheme
-(define (predict-interactive model stats)
-  "Interactive prediction loop"
-  (printf "\nInteractive Prediction Mode\n")
-  (printf "Enter feature values (or 'quit' to exit)\n\n")
-  
-  (let loop ()
-    (printf "\nEnter x1 (range -3 to 3): ")
-    (flush-output)
-    (let ((input (read-line)))
-      (if (or (eof-object? input) (string=? input "quit"))
-          (printf "\nExiting.\n")
-          (let ((x1 (string->number input)))
-            ;; Read remaining features...
-            (let ((x2 ...) (x3 ...) (x4 ...))
-              ;; Make prediction
-              (let* ((features (list->f32vector (list x1 x2 x3 x4)))
-                     (sample (cons features 0.0))
-                     (normalized (normalize-sample sample stats))
-                     (input-tensor 
-                      (make-tensor32 (car normalized)
-                                   (list num-features)
-                                   requires-grad?: #f))
-                     (pred-tensor (forward model input-tensor))
-                     (pred-normalized 
-                      (f32vector-ref (tensor-data pred-tensor) 0))
-                     (prediction 
-                      (denormalize-prediction pred-normalized stats))
-                     (true-value (target-function x1 x2 x3 x4)))
-                
-                (printf "\nPrediction: %.4f\n" prediction)
-                (printf "True value: %.4f\n" true-value)
-                (printf "Error:      %.4f\n" 
-                        (abs (- prediction true-value))))
-              
-              (loop))))))))
-```
 
 ### Handling Different Input Sizes
 ```scheme
